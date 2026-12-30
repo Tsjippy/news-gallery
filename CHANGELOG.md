@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- news item background url
 
 ### Updated
+
+## [1.4.4] - 2026-12-30
+
+
+### Fixed
+- news item background url
 
 ## [1.4.3] - 2026-12-30
 
