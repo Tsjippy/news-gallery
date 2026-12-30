@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- news item background url
 
 ### Updated
 
