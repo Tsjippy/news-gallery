@@ -4,11 +4,16 @@
 ### Added
 
 ### Changed
-- author uri
 
 ### Fixed
 
 ### Updated
+
+## [1.4.2] - 2026-12-30
+
+
+### Changed
+- author uri
 
 ## [1.4.1] - 2026-12-29
 
