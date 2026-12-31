@@ -5,7 +5,7 @@ namespace TSJIPPY\NEWSGALLERY;
 /**
  * Plugin Name:          Tsjippy News Gallery
  * Description:          This plugin adds a News Gallery Block
- * Version:              1.4.5
+ * Version:              1.4.6
  * Author:               Ewald Harmsen
  * AuthorURI:            harmsenopmissie.nl
  * Requires at least:    7.0

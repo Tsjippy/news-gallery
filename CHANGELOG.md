@@ -2,13 +2,18 @@
 ## [Unreleased] - yyyy-mm-dd
 
 ### Added
-- full page width for the gallery
 
 ### Changed
 
 ### Fixed
 
 ### Updated
+
+## [1.4.6] - 2026-12-31
+
+
+### Added
+- full page width for the gallery
 
 ## [1.4.5] - 2026-12-31
 
