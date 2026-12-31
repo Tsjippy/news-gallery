@@ -1,0 +1,17 @@
+{
+  "name": "newsgallery",
+  "version": "1.0.0",
+  "description": "News gallery",
+  "main": "./main.js",
+  "scripts": {
+    "build": "webpack --progress",
+    "watch": "webpack --watch --progress",
+    "all": "npm run build"
+  },
+  "author": "Ewald Harmsen",
+  "license": "ISC",
+  "devDependencies": {
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0"
+  }
+}

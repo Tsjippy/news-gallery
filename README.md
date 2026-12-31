@@ -1,2 +1,3 @@
-This module add the role of querier.<br>
-This allows to give them a certain permission, but not the full rights other users
+This module adds a news gallery block.
+Add the block to any postto showcase the latest published posts
+Background color, posttypes and categories of the selected posttypes can be selected to refine what is shown

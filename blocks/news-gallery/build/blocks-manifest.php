@@ -44,6 +44,10 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			),
+			'fullwidth' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
 			'age' => array(
 				'type' => 'integer',
 				'default' => 60

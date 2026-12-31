@@ -2,15 +2,11 @@ import { __ } from "@wordpress/i18n";
 import { useBlockProps, InspectorControls } from "@wordpress/block-editor";
 import apiFetch from "@wordpress/api-fetch";
 import { useState, useEffect } from "@wordpress/element";
-import { ServerSideRender, useServerSideRender } from '@wordpress/server-side-render';
+import { useServerSideRender } from '@wordpress/server-side-render';
 import { RawHTML } from '@wordpress/element';
-import { store as coreDataStore } from "@wordpress/core-data";
-import { useSelect } from "@wordpress/data";
 import {
   Panel,
   PanelBody,
-  PanelRow,
-  Spinner,
   CheckboxControl,
   ToggleControl,
   __experimentalNumberControl as NumberControl,
@@ -94,33 +90,28 @@ const Edit = ({ setAttributes, attributes, context }) => {
     setAttributes({ postTypes: selPostTypes });
   };
 
-  const onCategorySelect = function (type, tax, slug, checked) {
-    let selCategories = { ...categories };
+  const onCategorySelect = (type, tax, slug, checked) => {
+    const current = categories?.[type]?.[tax] ?? [];
 
-    if (selCategories[type] == undefined) {
-      selCategories[type] = {};
-    }
+    const updated = checked
+      ? [...new Set([...current, slug])]
+      : current.filter((item) => item !== slug);
 
-    if (selCategories[type][tax] == undefined) {
-      selCategories[type][tax] = [];
-    }
-
-    if (!checked) {
-      selCategories = selCategories[type][tax].filter((el) => el != slug);
-    } else if (!selCategories[type][tax].includes(slug)) {
-      selCategories[type][tax].push(slug);
-    }
-
-    setAttributes({ categories: selCategories });
+    setAttributes({
+      categories: {
+        ...categories,
+        [type]: {
+          ...categories?.[type],
+          [tax]: updated,
+        },
+      },
+    });
   };
 
   // build the checkboxes for the post type selections
   const getPostTypeCheckboxes = () => {
     if(availablePostTypes.length == 0){
-      return [
-        <br></br>,
-        "Loading..."
-      ];
+      return <div>Loading...</div>;
     }
 
     return availablePostTypes.map((c) => (
@@ -136,10 +127,7 @@ const Edit = ({ setAttributes, attributes, context }) => {
   // build the checkboxes for the category selection
   const getCategoryTypeCheckboxes = () => {
     if(Object.keys(availableCategories).length == 0){
-      return [
-        <br></br>,
-        "Loading..."
-      ];
+      return <div>Loading...</div>;
     }
 
     if(postTypes.length == 0){
@@ -147,22 +135,35 @@ const Edit = ({ setAttributes, attributes, context }) => {
     }
 
     let selected = true;
-    let rendered = ["Select the categories you want from any post type. Leave empty for all", <br></br>];
+    let rendered = [
+      <p key="description">
+        Select the categories you want from any post type.
+        Leave empty for all.
+      </p>
+    ];
 
     /**
      * Show the categories for each selected post type
      */
     postTypes.forEach((postType) => {
       rendered.push(
-        <h2><b>{postType.charAt(0).toUpperCase() + postType.slice(1)}</b></h2>,
+        <h2 key={`posttype-${postType}`}>
+          <b>{postType.charAt(0).toUpperCase() + postType.slice(1)}</b>
+        </h2>
       );
 
-      if(Object.keys(availableCategories[postType]).length == 0){
-        rendered.push("Loading...");
+      if (Object.keys(availableCategories[postType] ?? {}).length === 0) {
+        rendered.push(
+          <p key={`loading-${postType}`}>Loading...</p>
+        );
       }
 
       Object.keys(availableCategories[postType]).forEach((tax) => {
-        rendered.push(tax.charAt(0).toUpperCase() + tax.slice(1));
+        rendered.push(
+          <h3 key={`taxonomy-${postType}-${tax}`}>
+            {tax.charAt(0).toUpperCase() + tax.slice(1)}
+          </h3>
+        );
 
         Object.values(availableCategories[postType][tax]).map((c) => {
           selected = true;
@@ -177,7 +178,7 @@ const Edit = ({ setAttributes, attributes, context }) => {
               label    = {c.name}
               onChange = {(checked) => { onCategorySelect(postType, tax, c.slug, checked); }}
               checked  = {selected}
-              key      = {c.id}
+              key      = {`${postType}-${tax}-${c.id}`}
             />,
           );
         });
@@ -242,6 +243,11 @@ const Edit = ({ setAttributes, attributes, context }) => {
               min      = {1}
               max      = {90}
             />
+            <ToggleControl
+                label    = {__("Use Full Page Width", "tsjippy")}
+                checked  = { attributes.fullwidth }
+                onChange = {(checked) => setAttributes({ fullwidth: checked })}
+              />
           </PanelBody>
           <PanelBody title="Background Color" initialOpen={false}>
               <ColorPicker
@@ -252,10 +258,10 @@ const Edit = ({ setAttributes, attributes, context }) => {
               />
 
               <ToggleControl
-                  label    = {__("Use Background Gradient", "tsjippy")}
-                  checked  = { gradient }
-                  onChange = {(checked) => setAttributes({ gradient: checked })}
-                />
+                label    = {__("Use Background Gradient", "tsjippy")}
+                checked  = { gradient }
+                onChange = {(checked) => setAttributes({ gradient: checked })}
+              />
           </PanelBody>
           <PanelBody title="Post Types" initialOpen={false}>
             Select the post types you want to include in the gallery:

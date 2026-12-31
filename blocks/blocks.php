@@ -87,6 +87,10 @@ function showNewsGallery($attributes)
         $style    = '';
     }
 
+    if($attributes['fullwidth']){
+        $style .= "width: 100vw; margin-left: calc(-50vw + 50%);";
+    }
+
     //Get all the posts using the previously defined arguments
     $loop = new \WP_Query($args);
 
@@ -117,6 +121,10 @@ function showNewsGallery($attributes)
         <?php
 
         return ob_get_clean();
+    }
+
+    if($attributes['fullwidth']){
+        wp_enqueue_script_module('@tsjippy/news_gallery_script');
     }
 
     $allowedHtml = array(
